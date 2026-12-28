@@ -10,11 +10,11 @@ export type ChangeKind = (typeof CHANGE_KINDS)[number];
 /** Plain-language explanation for each kind of change: what it is, a harmless reason, and a risky reason. */
 export const CHANGE_EXPLANATIONS: Record<ChangeKind, string> = {
   "name servers":
-    "Name servers tell the internet where to find this site; they can change when a project moves DNS providers, and they can also be changed by someone who takes over the domain.",
+    "Name servers tell the internet where to find this site; they can change when a project moves DNS providers, or if someone takes control of the domain account.",
   addresses:
-    "Addresses are the computers that serve this site; they often change during planned hosting moves or scaling, and they can also be pointed at a different server.",
+    "Addresses are the computers that serve this site; they often change during planned hosting moves or scaling, or if traffic is redirected to an unauthorized server.",
   "stellar.toml":
-    "stellar.toml lists the public accounts and services a project claims to run; it changes when a team updates those details, and it can be changed to claim accounts the project does not control.",
+    "stellar.toml lists the public accounts and services a project claims to run; it changes when a team updates its configuration, or if someone modifies the file to impersonate the project.",
 };
 
 interface Change {
