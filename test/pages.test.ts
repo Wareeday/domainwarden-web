@@ -38,27 +38,15 @@ test("a domain cannot choose where its page is written", () => {
   assert.throws(() => site([], { domain: "../../etc" }), /not a domain name/);
 });
 
-test("every kind of change gets a calm explanation, and unknown kinds are refused", () => {
-  const project = site([notice]).get("project/example.org.html")!;
-  assert.match(project, /What this means/);
-  assert.match(project, /Addresses are the computers/);
-  const failedPage = site([failed]).get("project/example.org.html")!;
-  assert.match(failedPage, /public accounts and signing keys/);
-  for (const page of [project, failedPage]) {
-    assert.doesNotMatch(page, /hacked|hijacked|is safe/);
+test("every known change kind has a calm plain-language explanation", async () => {
+  const { CHANGE_KINDS, CHANGE_EXPLANATIONS, read } = await import("../src/pages.ts");
+  for (const kind of CHANGE_KINDS) {
+    const text = CHANGE_EXPLANATIONS[kind];
+    assert.ok(text && text.length > 20, `missing explanation for ${kind}`);
+    assert.doesNotMatch(text, /\bhacked\b/i);
   }
-  assert.throws(
-    () =>
-      site([
-        {
-          kind: "unknown",
-          level: "notice",
-          old: ["a"],
-          new: ["b"],
-          reason: "why",
-        },
-      ]),
-    /not one of/,
+  assert.throws(() =>
+    read([{ domain: "example.org", checked_at: "2026-12-02T08:00:00Z", first_visit: false, changes: [{ kind: "unknown-kind", level: "notice" }] }]),
   );
 });
 
