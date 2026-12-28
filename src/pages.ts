@@ -10,11 +10,11 @@ export type ChangeKind = (typeof CHANGE_KINDS)[number];
 /** Plain-language explanation for each kind of change: what it is, a harmless reason, and a risky reason. */
 export const CHANGE_EXPLANATIONS: Record<ChangeKind, string> = {
   "name servers":
-    "Name servers tell the internet where a website lives. A change can mean the project moved to a new DNS provider, or that someone has taken over where the domain points.",
+    "Name servers tell the internet where to find this site; they can change when a project moves DNS providers, and they can also be changed by someone who takes over the domain.",
   addresses:
-    "Addresses are the computers that serve the website. A change can mean the project moved to a new host, or that visitors are being sent to a different server.",
+    "Addresses are the computers that serve this site; they often change during planned hosting moves or scaling, and they can also be pointed at a different server.",
   "stellar.toml":
-    "stellar.toml lists the public accounts and signing keys a project declares on its own domain. A change can mean the project added a new account, or that someone is claiming accounts the project does not control.",
+    "stellar.toml lists the public accounts and services a project claims to run; it changes when a team updates those details, and it can be changed to claim accounts the project does not control.",
 };
 
 interface Change {
@@ -113,7 +113,7 @@ ${others.map((c) => html`<li>
 <dt>Before</dt><dd>${values(c.before)}</dd>
 <dt>Now</dt><dd>${values(c.after)}</dd>
 <dt>Why it matters</dt><dd>${c.reason}</dd>
-      <dt>What this means</dt><dd>${CHANGE_EXPLANATIONS[c.kind]}</dd>
+<dt>What this means</dt><dd>${CHANGE_EXPLANATIONS[c.kind]}</dd>
 </dl>
 </li>
 `)}</ul>`
